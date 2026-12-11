@@ -61,10 +61,11 @@ Funds collected by this prototype</div>
 <section>
 <h2>Presale calculator</h2>
 <p>Hypothetical calculation. No reservation.</p>
+<label for="amount">Hypothetical contribution in ZAR</label>
 <input type="range" id="amount"
 min="100" max="100000" step="100" value="1000">
-<strong id="result"></strong>
-<button disabled>Presale disabled</button>
+<strong><output id="result" for="amount"></output></strong>
+<p>Presale is closed.</p>
 </section>
 <section>
 <h2>Infinity scarcity protocol</h2>
@@ -86,8 +87,9 @@ min="100" max="100000" step="100" value="1000">
 <p>Legal and independent audit: Pending</p>
 <p>Cryptocurrency may lose its entire value.</p>
 <p>Independent of ColourCraft Kids.</p>
+<p><a href="readiness.json">Release gates and financial controls</a></p>
 </section>
-<section><h2>Treasury</h2></section><section><h2>Proof of Contribution</h2><p>Seven proposed contribution categories.</p><p>Progressively increasing difficulty.</p><p>Eight-year reward halvings.</p><p>Simulation only. No real mining rewards.</p><a href="mining.json">100-year mining research report</a></section><section><h2>ChronoBurn Protocol</h2><p>Scheduled reserve destruction.</p><p>Proposed commercial token burns.</p><p>Five-year founder vesting.</p><p>Transparent supply conservation.</p><p>All results are simulations.</p><a href="scarcity.json">100-year scarcity research</a></section><section><h2>Genesis Community</h2><p>Adult-only development preview.</p><p>Registration is not open.</p><a href="community.html">Community demonstration dashboard</a></section><section><h2>Commercial Ecosystem</h2><p>Six proposed business integrations.</p><p>All services remain unconnected.</p><a href="ecosystem.html">Commercial research dashboard</a></section><section><h2>Global Marketing Research</h2><p>Campaigns remain unpublished.</p></section></main>
+<section><h2>Proof of Contribution</h2><p>Seven proposed contribution categories.</p><p>Progressively increasing difficulty.</p><p>Eight-year reward halvings.</p><p>Simulation only. No real mining rewards.</p><a href="mining.json">100-year mining research report</a></section><section><h2>ChronoBurn Protocol</h2><p>Scheduled reserve destruction.</p><p>Proposed commercial token burns.</p><p>Five-year founder vesting.</p><p>Transparent supply conservation.</p><p>All results are simulations.</p><a href="scarcity.json">100-year scarcity research</a></section><section><h2>Genesis Community</h2><p>Adult-only development preview.</p><p>Registration is not open.</p><a href="community.html">Community demonstration dashboard</a></section><section><h2>Commercial Ecosystem</h2><p>Six proposed business integrations.</p><p>All services remain unconnected.</p><a href="ecosystem.html">Commercial research dashboard</a></section><section><h2>Global Marketing Research</h2><p>Campaigns remain unpublished.</p></section></main>
 <script>
 const a=document.getElementById("amount");
 function update(){

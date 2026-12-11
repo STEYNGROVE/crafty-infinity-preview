@@ -6,7 +6,7 @@
   "localSecurityAudit": "PASS",
   "sourceRecovery": "OWNER_REPORTED_PASS",
   "stagingPackage": "PREPARED",
-  "publicDeployment": "NOT_EXECUTED",
+  "publicDeployment": "SIMULATION_PREVIEW_LIVE",
   "productionRelease": "NO_GO",
   "proposedMainnetSupply": 1000000,
   "proposedPresalePriceZAR": 10,
