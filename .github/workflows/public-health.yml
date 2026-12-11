@@ -1,0 +1,39 @@
+name: Public simulation health
+on:
+  schedule:
+    - cron: '43 6 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the simulation and Devnet disclosures
+        run: |
+          python3 - <<'PY'
+          import json
+          from urllib.request import urlopen
+
+          preview = "https://steyngrove.github.io/crafty-infinity-preview/"
+          coin = "https://steyngrove.github.io/crafty-coin/"
+
+          def fetch(url):
+              with urlopen(url, timeout=15) as response:
+                  if response.status != 200 or response.url != url:
+                      raise RuntimeError(f"Unexpected response for {url}")
+                  return response.read()
+
+          readiness = json.loads(fetch(preview + "readiness.json"))
+          assert readiness["mode"] == "SIMULATION_ONLY"
+          assert readiness["productionRelease"] == "NO_GO"
+          assert readiness["mainnetEnabled"] is False
+          assert readiness["realPaymentsEnabled"] is False
+          assert readiness["actualFundsCollectedZAR"] == 0
+          assert b"Release gates and financial controls" in fetch(preview)
+          coin_page = fetch(coin)
+          assert b"SOLANA DEVNET" in coin_page
+          assert b"Mint authority revocation" in coin_page
+          assert b"No investment promises, token sales or mainnet activation." in coin_page
+          print("PASS: both public sites and their financial guardrails")
+          PY
